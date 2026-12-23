@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: auto-send-paid-bot
+    env: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: BOT_COUNT
+        value: "1"
+      - key: BOT_1_TOKEN
+        sync: false
+      - key: BOT_1_OWNER_IDS
+        sync: false
+      - key: BOT_1_DATABASE
+        value: autosend_bot_1
